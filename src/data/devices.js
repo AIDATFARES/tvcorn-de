@@ -1,0 +1,118 @@
+/**
+ * Unterstützte Geräte.
+ * TVCorn läuft in Player-Apps: Ein Gerät gilt als unterstützt, wenn es dafür
+ * einen passenden Player gibt. `supported: false` blendet es überall aus.
+ */
+export const devices = [
+  {
+    slug: 'firestick',
+    name: 'Amazon Fire TV & Firestick',
+    short: 'Firestick',
+    seoName: 'Firestick & Fire TV',
+    group: 'tv',
+    icon: 'stick',
+    store: 'Amazon Appstore',
+    summary: 'Stecken Sie den Stick in einen freien HDMI-Anschluss, laden Sie einen Player aus dem Amazon Appstore und geben Sie Ihre [Xtream- oder M3U-Daten](/hilfe/erste-schritte/#anmeldearten) ein. Der günstigste Weg, aus einem normalen Fernseher einen IPTV-Bildschirm zu machen.',
+    supported: true,
+  },
+  {
+    slug: 'android-tv',
+    name: 'Android TV & Google TV',
+    short: 'Android TV',
+    group: 'tv',
+    icon: 'tv',
+    store: 'Google Play Store',
+    summary: 'Sony, TCL, Hisense, Philips, Chromecast mit Google TV und NVIDIA Shield holen ihre Player aus Google Play, dem Store, den auch [Android-Handys](/anleitungen/android/) nutzen.',
+    supported: true,
+  },
+  {
+    slug: 'samsung-tv',
+    name: 'Samsung Smart TV',
+    short: 'Samsung TV',
+    group: 'tv',
+    icon: 'tv',
+    store: 'Samsung Apps (Smart Hub)',
+    summary: 'Die meisten Tizen-Fernseher brauchen keine zusätzliche Hardware: Player in Samsung Apps wählen und anmelden. [LG-Fernseher](/anleitungen/lg-tv/) gehen fast genauso vor.',
+    supported: true,
+  },
+  {
+    slug: 'lg-tv',
+    name: 'LG Smart TV',
+    short: 'LG TV',
+    group: 'tv',
+    icon: 'tv',
+    store: 'LG Content Store',
+    summary: 'webOS-Fernseher installieren einen Player aus dem LG Content Store und streamen TVCorn ohne Box, ähnlich wie [Samsung-Geräte](/anleitungen/samsung-tv/).',
+    supported: true,
+  },
+  {
+    slug: 'apple-tv',
+    name: 'Apple TV',
+    short: 'Apple TV',
+    group: 'tv',
+    icon: 'box',
+    store: 'App Store',
+    summary: 'Gute tvOS-Player und die Siri Remote ergeben ein aufgeräumtes Wohnzimmer-Setup, und viele dieser Apps laufen auch auf [iPhone und iPad](/anleitungen/iphone/).',
+    supported: true,
+  },
+  {
+    slug: 'mag',
+    name: 'MAG-Set-Top-Boxen',
+    short: 'MAG-Box',
+    seoName: 'MAG-Box',
+    group: 'tv',
+    icon: 'box',
+    store: null,
+    summary: 'Keine App nötig. Senden Sie uns die MAC-Adresse vom Aufkleber und tragen Sie die Portal-Adresse in den Box-Einstellungen ein. Der [Artikel zu den Anmeldearten](/hilfe/erste-schritte/#anmeldearten) erklärt Portale.',
+    supported: true,
+  },
+  {
+    slug: 'iphone',
+    name: 'iPhone & iPad',
+    short: 'iPhone & iPad',
+    group: 'mobile',
+    icon: 'phone',
+    store: 'App Store',
+    summary: 'Live-TV auf iOS und iPadOS unterwegs dabeihaben und zu Hause mit [Apple TV](/anleitungen/apple-tv/) oder AirPlay auf den großen Bildschirm bringen.',
+    supported: true,
+  },
+  {
+    slug: 'android',
+    name: 'Android-Handys & -Tablets',
+    short: 'Android mobil',
+    seoName: 'Android-Handy & -Tablet',
+    group: 'mobile',
+    icon: 'tablet',
+    store: 'Google Play Store',
+    summary: 'Galaxy, Pixel, Xiaomi und andere Android-Geräte teilen ihre Player mit [Android TV](/anleitungen/android-tv/), so funktioniert ein Zugang auf beiden.',
+    supported: true,
+  },
+  {
+    slug: 'windows',
+    name: 'Windows-PC',
+    short: 'Windows',
+    group: 'computer',
+    icon: 'laptop',
+    store: 'Microsoft Store',
+    summary: 'Schauen Sie am Schreibtisch mit einem Player aus dem Microsoft Store oder öffnen Sie Ihre [M3U-Playlist](/hilfe/erste-schritte/#anmeldearten) in einem Desktop-Player wie VLC.',
+    supported: true,
+  },
+  {
+    slug: 'mac',
+    name: 'Mac',
+    short: 'Mac',
+    group: 'computer',
+    icon: 'laptop',
+    store: 'Mac App Store',
+    summary: 'Auf MacBook oder iMac nutzen Sie einen Player aus dem Mac App Store oder VLC, genauso wie unter [Windows](/anleitungen/windows/).',
+    supported: true,
+  },
+];
+
+export const deviceGroups = [
+  { id: 'tv', label: 'Fernseher, Sticks und Set-Top-Boxen' },
+  { id: 'mobile', label: 'Handys und Tablets' },
+  { id: 'computer', label: 'Computer' },
+];
+
+export const supportedDevices = () => devices.filter((d) => d.supported);

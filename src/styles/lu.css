@@ -1,0 +1,147 @@
+/* =====================================================================
+   TVCorn: calm layer. Overrides the base layers with solid colours,
+   plain cards, no glow, no gradient text and a photo hero.
+   ===================================================================== */
+
+body { background: var(--bg); font-size: 1.02rem; }
+h1, h2, h3, h4 { letter-spacing: 0; }
+h1 { font-weight: 700; }
+h2 { font-weight: 700; }
+h3 { font-weight: 600; }
+
+/* ----- Flatten decorative effects ----- */
+.mi-glow { display: none; }
+.eyebrow::before { box-shadow: none; }
+.btn--primary { background: var(--c1); box-shadow: none; --btn-fg: #14110a; color: #14110a; }
+.btn--primary:hover { background: #f6c555; box-shadow: none; transform: translateY(-1px); }
+.btn--primary svg { color: #14110a; }
+.site-header::after { display: none; }
+.specs::before, .specs::after, .footer-strip, .cta-band::before, .page-hero::after { display: none; }
+.page-hero { background: var(--bg-2); }
+.page-hero::before { display: none; }
+.cta-band { background: var(--panel); }
+.gallery-cta { background: var(--panel); border-left: 3px solid var(--c1); }
+.resell-teaser { background: var(--panel); }
+.faq-item.is-open { background: transparent; }
+.media-frame { box-shadow: none; border: 1px solid var(--border); }
+.card--hover:hover, .device-card:hover, .post-card:hover, .bento__card:hover, .mosaic__tile > button:hover { box-shadow: none; border-color: var(--border-strong); }
+.builder__ticket { background: var(--panel); border: 1px solid var(--border-strong); }
+.specs { background: var(--bg-2); }
+.step__n { color: var(--c1); -webkit-text-stroke: 0; }
+.step:nth-child(3) .step__n { -webkit-text-stroke: 0; }
+
+/* gold backgrounds carry dark text (white on gold fails contrast) */
+.order-step__head .step__n,
+.builder__label span,
+.faq-item.is-open .faq-q__icon,
+.step-list li::before,
+.jump__n,
+.mini-steps__n { color: #14110a; background: var(--c1); }
+.mi-logo__sub { background: var(--c1); color: #14110a; }
+.mi-logo__name { color: var(--text); letter-spacing: 0; font-weight: 700; }
+.range::-webkit-slider-thumb { background: var(--c1); box-shadow: none; }
+.tag--warm { color: #14110a; background: var(--c1); border-color: var(--c1); }
+
+/* ----- Home hero: Foto über die volle Breite, Text links, dunkler Verlauf von links ----- */
+.lu-hero { position: relative; overflow: hidden; min-height: clamp(540px, 74vh, 720px); display: flex; align-items: center; background: #121212; }
+.lu-hero__img { object-fit: cover; object-position: 62% 50%; }
+.lu-hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18, 18, 18, 0.96) 0%, rgba(18, 18, 18, 0.9) 38%, rgba(18, 18, 18, 0.58) 68%, rgba(18, 18, 18, 0.4) 100%); }
+.lu-hero__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding-block: clamp(48px, 7vw, 90px); }
+.lu-hero__inner > * { max-width: 640px; }
+.lu-hero h1 { font-size: clamp(2rem, 1.2rem + 3vw, 3.3rem); line-height: 1.1; margin: 0 0 18px; color: #fff; }
+.lu-hero .lead { color: #f1ede2; margin: 0 0 28px; }
+.lu-hero .lead a { color: #ffdf5a; text-decoration: underline; text-underline-offset: 3px; }
+.lu-hero .mi-hero__pill { background: rgba(18, 18, 18, 0.85); border-color: rgba(240, 236, 226, 0.35); margin: 0 0 20px; color: #f1ede2; }
+.btn-row--center { justify-content: center; }
+.lu-hero .btn--outline, .lu-hero .btn--wa, .lu-hero .btn--wa-outline { background: rgba(18, 18, 18, 0.6); }
+@media (max-width: 760px) {
+  .lu-hero__shade { background: rgba(18, 18, 18, 0.82); }
+}
+
+/* Flaggen-Streifen (schwarz, rot, gold) als dünne Linie über dem Footer */
+.footer-strip { display: block !important; height: 6px; background: linear-gradient(180deg, #000 0 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6% 100%); }
+.site-header { border-bottom: 1px solid var(--border); }
+
+/* Logo: "TV" weiß, "Corn" gold, ohne Kachel */
+.mi-logo__sub { background: none !important; padding: 0 !important; color: var(--c1) !important; font-size: 1.32rem !important; letter-spacing: 0.02em !important; }
+.mi-logo__text { gap: 0 !important; }
+.mi-hero__pill b { background: var(--c1); color: #14110a; }
+
+/* ----- Poster-Streifen (Filme & Serien) ----- */
+.posters { display: grid; gap: 14px; margin-top: 8px; overflow: hidden; }
+.posters__row { overflow: hidden; }
+.posters__track { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; width: max-content; animation: tcPosters 70s linear infinite; }
+.posters__row--rev .posters__track { animation-direction: reverse; animation-duration: 80s; }
+.posters:hover .posters__track { animation-play-state: paused; }
+.posters__item { flex: 0 0 auto; width: 150px; }
+.posters__item img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--r); border: 1px solid var(--border); background: var(--panel); }
+@keyframes tcPosters { to { transform: translateX(calc(-50% - 7px)); } }
+@media (max-width: 560px) { .posters__item { width: 112px; } }
+@media (prefers-reduced-motion: reduce) {
+  .posters__row { overflow-x: auto; }
+  .posters__track { animation: none; }
+  .posters__item[aria-hidden='true'] { display: none; }
+}
+
+/* ----- Pricing: three separate cards ----- */
+.cards-wrap { display: grid; gap: 28px; }
+.cards-switch { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 20px; }
+.cards-switch__label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); font-weight: 600; }
+.cards-switch__label svg { width: 20px; height: 20px; color: var(--c1); }
+.plan-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.plan-card { display: flex; flex-direction: column; min-width: 0; padding: 26px 24px 24px; border-radius: var(--r-lg); background: var(--panel); border: 1px solid var(--border); }
+.plan-card { border-top: 4px solid var(--border-strong); }
+.plan-card--star { border: 1px solid var(--c1); border-top: 4px solid var(--c1); background: var(--panel-2); }
+.plan-card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; margin-bottom: 8px; }
+.plan-card__kind { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c2); }
+.plan-card__badge { padding: 4px 12px; border-radius: var(--r-sm); background: #dd0000; color: #fff; font-size: 0.8rem; font-weight: 700; }
+.plan-card__name { font-size: 1.5rem; margin: 0 0 4px; }
+.plan-card__screens { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; color: var(--text-2); font-size: 0.95rem; }
+.plan-card__screens svg { width: 18px; height: 18px; color: var(--c2); }
+.plan-card__price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.plan-card__amount { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; line-height: 1.1; color: var(--text); }
+.plan-card__was { color: var(--muted); font-size: 1.05rem; }
+.plan-card__pm { margin: 4px 0 0; color: var(--text-2); }
+.plan-card__pm strong { color: var(--c1); }
+.plan-card__save { margin: 10px 0 18px; padding: 8px 12px; border-radius: var(--r); background: rgba(255, 206, 0, 0.1); color: var(--c3); font-size: 0.9rem; font-weight: 600; }
+.plan-card__perks { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; border-top: 1px solid var(--border); padding-top: 18px; }
+.plan-card__perks li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.94rem; color: var(--text-2); }
+.plan-card__perks svg { width: 18px; height: 18px; color: var(--c1); flex-shrink: 0; margin-top: 3px; }
+.plan-card__actions { margin-top: auto; display: grid; gap: 10px; }
+.plan-card__order { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--c3); text-decoration: underline; text-underline-offset: 3px; }
+.plan-card .btn { min-height: 48px; }
+@media (max-width: 1000px) {
+  .plan-cards { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; width: 100%; }
+}
+
+/* ----- Misc layout helpers ----- */
+.jump--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .jump--three { grid-template-columns: minmax(0, 1fr); } }
+.post-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .post-grid--two { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lu-hero__img { transform: none; }
+}
+
+/* ----- Player screenshot strip (one row, auto-scroll) ----- */
+.strip__viewport { overflow: hidden; border-radius: var(--r-lg); }
+.strip__track { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; width: max-content; animation: luStrip 90s linear infinite; }
+.strip__viewport:hover .strip__track, .strip__viewport:focus-within .strip__track, .strip__viewport.is-paused .strip__track { animation-play-state: paused; }
+@keyframes luStrip { to { transform: translateX(calc(-50% - 8px)); } }
+.strip__item { flex: 0 0 auto; width: 340px; }
+.strip__item > button { display: block; width: 100%; padding: 0; text-align: left; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: var(--panel); color: var(--text); cursor: zoom-in; }
+.strip__item > button:hover { border-color: var(--c2); }
+.strip__media { position: relative; display: block; background: #000; }
+.strip__media img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: left top; }
+.strip__tag { position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: var(--r-sm); background: rgba(18, 18, 18, 0.88); color: var(--text); font-size: 0.78rem; font-weight: 600; }
+.strip__title { display: block; padding: 10px 14px 12px; font-size: 0.9rem; font-weight: 600; line-height: 1.35; }
+.strip__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; }
+.strip__hint { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) { .strip__item { width: 260px; } }
+@media (prefers-reduced-motion: reduce) {
+  .strip__viewport { overflow-x: auto; }
+  .strip__track { animation: none; }
+  .strip__item[aria-hidden='true'] { display: none; }
+  .strip__bar .chip { display: none; }
+}

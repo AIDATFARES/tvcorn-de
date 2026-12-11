@@ -1,0 +1,54 @@
+/* TVCorn design tokens: graphite-black page, solid flag-gold main colour, flag-red for small highlights, 4-8px corners */
+:root {
+  --bg: #121212;
+  --bg-2: #181818;
+  --bg-3: #202020;
+  --panel: #1e1e1e;
+  --panel-2: #262626;
+  --surface: rgba(30, 30, 30, 0.6);
+  --surface-2: rgba(38, 38, 38, 0.65);
+  --border: rgba(240, 236, 226, 0.12);
+  --border-strong: rgba(240, 236, 226, 0.24);
+
+  --text: #f4f1ea;
+  --text-2: #d6d1c4;
+  --muted: #a9a59b;
+
+  --c1: #ffce00;        /* flag gold */
+  --c1-deep: #8a6f00;
+  --c2: #ff6a5f;        /* soft flag red for small text accents */
+  --c3: #f4eecf;        /* warm light */
+  --c3-soft: #f8f4de;
+  --ink: #121212;
+  --wa: #25d366;
+  --wa-hover: #3ee07c;
+  --danger: #ff9b9b;
+  --warn: #fbbf24;
+
+  --grad: #ffce00;
+  --grad-warm: #ffce00;
+  --grad-text: linear-gradient(#ffdf5a, #ffdf5a);
+  --shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+  --glow: none;
+  --lift: 0 12px 28px -18px rgba(0, 0, 0, 0.7);
+
+  --font-body: var(--font-body-face), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-head), var(--font-body);
+
+  --r-xs: 3px;
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 8px;
+  --r-pill: 999px;
+
+  --container: 1200px;
+  --gutter: 20px;
+  --header-h: 72px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.65s;
+  --dur-fast: 0.2s;
+
+  color-scheme: dark;
+}
